@@ -49,17 +49,18 @@ run <- function (vector = FALSE)
         
         compiledRegex <- ore(regex, encoding="UTF-8")
         
-        r1 <- microbenchmark(gregexpr(prefixedRegex, text, perl=TRUE), times=10L)
-        r2 <- microbenchmark(ore.search(regex, text, all=TRUE), times=10L)
-        r3 <- microbenchmark(ore.search(compiledRegex, text, all=TRUE), times=10L)
-        r4 <- microbenchmark(stri_locate_all_regex(text, regex, opts_regex=stringiOpts), times=10L)
+        benchmark <- microbenchmark(gregexpr(prefixedRegex, text, perl=TRUE),
+                                    ore.search(regex, text, all=TRUE),
+                                    ore.search(compiledRegex, text, all=TRUE),
+                                    stri_locate_all_regex(text, regex, opts_regex=stringiOpts), times=10L)
         
-        median <- sapply(list(r1,r2,r3,r4), function(i) median(i$time/1000))
-        q1 <- sapply(list(r1,r2,r3,r4), function(i) quantile(i$time/1000,0.25))
-        q3 <- sapply(list(r1,r2,r3,r4), function(i) quantile(i$time/1000,0.75))
-        
-        results <<- rbind(results, data.frame(regex=regex,method=methods,median=median,q1=q1,q3=q3))
+        result <- summary(benchmark, "us")
+        result$regex <- regex
+        result$method <- methods
+        results <<- rbind(results, result)
     }
+    
+    results$regex <<- factor(results$regex, levels=regexes)
 }
 
 plot <- function (log = TRUE)
@@ -68,7 +69,7 @@ plot <- function (log = TRUE)
     
     dev.new()
     
-    plot <- ggplot(results, aes(x=method,y=median,fill=method)) + geom_bar(stat="identity") + geom_errorbar(aes(ymin=q1,ymax=q3)) + coord_flip() + facet_wrap(~regex) + xlab("") + ylab(expression(paste("time, ",mu,"s"))) + theme(strip.text=element_text(size=rel(0.5)))
+    plot <- ggplot(results, aes(x=method,y=median,fill=method)) + geom_bar(stat="identity") + geom_errorbar(aes(ymin=lq,ymax=uq)) + coord_flip() + facet_wrap(~regex) + xlab("") + ylab(expression(paste("time, ",mu,"s"))) + theme(strip.text=element_text(size=rel(0.5)))
     
     if (log)
         print(plot + scale_y_log10())
