@@ -22,7 +22,7 @@ The `ore` and `stringi` packages were installed from source using the same compi
 
 The test cases used here are heavily influenced by previous performance comparisons [here](http://sljit.sourceforge.net/regex_perf.html) and [here](http://www.boost.org/doc/libs/1_41_0/libs/regex/doc/gcc-performance.html). The text that we are searching through is the Project Gutenberg version of *The Adventures of Sherlock Holmes*, available for free as a [UTF-8 encoded text file](https://www.gutenberg.org/ebooks/1661). The regular expressions tested are as follows:
 
-| Regex string                                | Meaning                                                                                 |
+| Regex pattern                               | Meaning                                                                                 |
 | ------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `Sherlock`                                  | The literal string, "Sherlock"                                                          |
 | `^Sherlock`                                 | "Sherlock" at the beginning of a line                                                   |
