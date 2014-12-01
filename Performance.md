@@ -58,4 +58,4 @@ In the vectorised case base R with PCRE does somewhat better, but it is still co
 
 [![Vectorised benchmark results, no log axis](vectorised_nolog.png)](vectorised_nolog.png)
 
-Once again, `ore` and `stringi` clearly have different strengths, so their relative performance differs from regex to regex, although `stringi` does particularly badly for `.{0,3}(Holmes|Watson)`, while the timings with `ore` are more variable.
+Once again, `ore` and `stringi` clearly have different strengths, so their relative performance differs from regex to regex, although `stringi` does particularly badly for `.{0,3}(Holmes|Watson)`, while the timings for `ore` are generally more variable.
