@@ -38,7 +38,7 @@ The test cases used here are heavily influenced by previous performance comparis
 | `([a-f](.[d-m].){0,2}[h-n]){2}`             | Sequences of characters from certain sets (complex to explain!)                         |
 | `([A-Za-z]olmes|[A-Za-z]atson)[^a-zA-Z]`    | A word ending in "olmes" or "atson", followed by a non-letter                           |
 | `"[^"]{0,30}[?!\.]"`                        | A quoted string of between 0 and 30 characters, ending with a punctuation mark          |
-| `Holmes.{10,60}Watson|Watson.{10,60}Holmes` | The names "Holmes" and "Watson" on the same line, separated by 0 to 60 other characters |
+| `Holmes.{10,60}Watson|Watson.{10,60}Holmes` | The names "Holmes" and "Watson" on the same line, separated by 10 to 60 other characters |
 
 We used the `gregexpr` (from base R), `stri_locate_all_regex` (from `stringi`) and `ore.search` (from `ore`) functions to find all matches, considering both the whole text as one long string, and with each line as a separate string. In the former case, the multiline option was given where needed to ensure that `^` and `$` match the beginnings and ends of lines, rather than just the string as a whole. For `ore` we also consider the effect of precompiling the regular expression in each case. The `microbenchmark` package was used to run each regex on each library ten times, and calculate median and first and third quartile run-times to microsecond precision.
 
