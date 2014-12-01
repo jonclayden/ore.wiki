@@ -38,6 +38,7 @@ run <- function (vector = FALSE)
         
         if (vector)
         {
+            stringiOpts <- NULL
             prefixedRegex <- regex
         }
         else
@@ -51,7 +52,7 @@ run <- function (vector = FALSE)
         r1 <- microbenchmark(gregexpr(prefixedRegex, text, perl=TRUE), times=10L)
         r2 <- microbenchmark(ore.search(regex, text, all=TRUE), times=10L)
         r3 <- microbenchmark(ore.search(compiledRegex, text, all=TRUE), times=10L)
-        r4 <- microbenchmark(stri_locate_all_regex(text, regex, ), times=10L)
+        r4 <- microbenchmark(stri_locate_all_regex(text, regex, opts_regex=stringiOpts), times=10L)
         
         median <- sapply(list(r1,r2,r3,r4), function(i) median(i$time/1000))
         q1 <- sapply(list(r1,r2,r3,r4), function(i) quantile(i$time/1000,0.25))
