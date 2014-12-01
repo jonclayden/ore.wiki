@@ -1,5 +1,3 @@
-# Performance
-
 Interfaces to at least three regular expression libraries are available to R users: PCRE, which is used by base R, ICU(4C), used by the `stringi` package, and Onigmo, via the `ore` package. This page explores how the performance of the latter measures up to the other two.
 
 Benchmarking regular expressions is notoriously difficult, as performance will depend on the exact test strings and regex patterns used. There are typically some pathological regular expressions which will degrade performance dramatically, but these are likely to be different for different libraries. So this benchmark only aims to be indicative rather than definitive. Notably, it tests only on one platform. Nevertheless, it should give some idea about relative real-world performance.
