@@ -50,7 +50,7 @@ We start with the unvectorised case, where the search text is stored in a single
 
 [![Unvectorised benchmark results](unvectorised_log.png)](unvectorised_log.png)
 
-We see that base R performs extremely badly in this case, worse than `stringi` or `ore` by a large margin. On a non-logarithmic scale the run-times for the latter two packages are so small as to be invisible. `ore` does slightly worse than `stringi` for `^Sherlock` and `^[a-zA-Z]{0,4}ing[^a-zA-Z]`, and substantially worse for `^[a-zA-Z ]{5,}$` and `^.{16,20}$`, but much better in many other cases. It is difficult to pick a clear winner between the two packages overall. Precompiling each regular expression makes little difference when searching through a large document like this.
+We see that base R performs extremely badly in this case, worse than `stringi` or `ore` by a large margin. On a non-logarithmic scale the run-times for the latter two packages are so small as to be invisible. `ore` does as well as `stringi` or better for all cases, with the marginal exception of `^.{16,20}$`, although precompiling each regular expression makes little difference when searching through a large document like this.
 
 In the vectorised case base R with PCRE does somewhat better, but it is still consistently outperformed by the other two packages, sometimes by a lot. The results with and without log axes are shown below.
 
@@ -58,4 +58,4 @@ In the vectorised case base R with PCRE does somewhat better, but it is still co
 
 [![Vectorised benchmark results, no log axis](vectorised_nolog.png)](vectorised_nolog.png)
 
-Once again, `ore` and `stringi` clearly have different strengths, so their relative performance differs from regex to regex, although `stringi` does particularly badly for `.{0,3}(Holmes|Watson)`, while the timings for `ore` are generally more variable.
+In this case the relative performance of `ore` and `stringi` is more mixed. This may be partly because it is no longer necessary to use the multiline option in the latter, since each string is a line. Again, the pattern `^.{16,20}$` is amongst the worst cases for `ore`, while `stringi` is substantially slower for `.{0,3}(Holmes|Watson)`. The timings for `ore` are generally somewhat more variable.
