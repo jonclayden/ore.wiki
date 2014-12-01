@@ -20,7 +20,7 @@ The `ore` and `stringi` packages were installed from source using the same compi
 
 ## Test cases
 
-The test cases used here are heavily based on previous performance comparisons [here](http://sljit.sourceforge.net/regex_perf.html) and [here](http://www.boost.org/doc/libs/1_41_0/libs/regex/doc/gcc-performance.html). The text that we are searching through is the Project Gutenberg version of *The Adventures of Sherlock Holmes*, available for free as a [UTF-8 encoded text file](https://www.gutenberg.org/ebooks/1661). The regular expressions tested are as follows:
+The test cases used here are heavily influenced by previous performance comparisons [here](http://sljit.sourceforge.net/regex_perf.html) and [here](http://www.boost.org/doc/libs/1_41_0/libs/regex/doc/gcc-performance.html). The text that we are searching through is the Project Gutenberg version of *The Adventures of Sherlock Holmes*, available for free as a [UTF-8 encoded text file](https://www.gutenberg.org/ebooks/1661). The regular expressions tested are as follows:
 
 | Regex string                                | Meaning                                                                                 |
 | ------------------------------------------- | --------------------------------------------------------------------------------------- |
@@ -29,7 +29,7 @@ The test cases used here are heavily based on previous performance comparisons [
 | `Sherlock$`                                 | "Sherlock" at the end of a line                                                         |
 | `a[^x]{20}b`                                | The letters "a" and "b", separated by 20 other characters that aren't "x"               |
 | `Holmes|Watson`                             | Either of the strings "Holmes" or "Watson"                                              |
-| `.{0,3}(Holmes|Watson)`                     | Any three characters, followed by either of the strings "Holmes" or "Watson"            |
+| `.{0,3}(Holmes|Watson)`                     | Zero to three characters, followed by either of the strings "Holmes" or "Watson"         |
 | `[a-zA-Z]+ing`                              | Any word ending in "ing"                                                                |
 | `^[a-zA-Z]{0,4}ing[^a-zA-Z]`                | Any four letters followed by "ing" and then a non-letter, at the beginning of a line    |
 | `[a-zA-Z]+ing$`                             | Any word ending in "ing", at the end of a line                                          |
