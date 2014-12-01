@@ -40,7 +40,7 @@ The test cases used here are heavily influenced by previous performance comparis
 | `"[^"]{0,30}[?!\.]"`                        | A quoted string of between 0 and 30 characters, ending with a punctuation mark          |
 | `Holmes.{10,60}Watson|Watson.{10,60}Holmes` | The names "Holmes" and "Watson" on the same line, separated by 0 to 60 other characters |
 
-We used the `gregexpr` (from base R), `stri_locate_all_regex` (from `stringi`) and `ore.search` (from `ore`) functions to find all matches, considering both the whole text as one long string, and with each line as a separate string. In the former case, the multiline option was given where needed to ensure that `^` and `$` match the beginnings and ends of lines, rather than just the string as a whole. For `ore` we also consider the effect of precompiling the regular expression in each case. The `microbenchmark` package was used to run each regex on each library ten times, and calculate median, first and third quartile run-times to microsecond precision.
+We used the `gregexpr` (from base R), `stri_locate_all_regex` (from `stringi`) and `ore.search` (from `ore`) functions to find all matches, considering both the whole text as one long string, and with each line as a separate string. In the former case, the multiline option was given where needed to ensure that `^` and `$` match the beginnings and ends of lines, rather than just the string as a whole. For `ore` we also consider the effect of precompiling the regular expression in each case. The `microbenchmark` package was used to run each regex on each library ten times, and calculate median and first and third quartile run-times to microsecond precision.
 
 The full [test script](test.R) is available, if you'd like to run it locally. Just `source` the script, then call `run()` to run the benchmark, and `plot()` to plot the results. You will need the `microbenchmark` and `ggplot2` packages installed.
 
@@ -50,7 +50,7 @@ We start with the unvectorised case, where the search text is stored in a single
 
 [![Unvectorised benchmark results](unvectorised_log.png)](unvectorised_log.png)
 
-We see that base R performs extremely badly in this case, worse than `stringi` or `ore` by a large margin. On a non-logarithmic scale the run-times for the latter two packages are so small as to be invisible. `ore` does slightly worse than `stringi` for `^Sherlock` and `^[a-zA-Z]{0,4}ing[^a-zA-Z]`, and substantially worse for `^[a-zA-Z ]{5,}$` and `^.{16,20}$`, but much better in many other cases. It is difficult to pick a clear winner between the two packages overall.
+We see that base R performs extremely badly in this case, worse than `stringi` or `ore` by a large margin. On a non-logarithmic scale the run-times for the latter two packages are so small as to be invisible. `ore` does slightly worse than `stringi` for `^Sherlock` and `^[a-zA-Z]{0,4}ing[^a-zA-Z]`, and substantially worse for `^[a-zA-Z ]{5,}$` and `^.{16,20}$`, but much better in many other cases. It is difficult to pick a clear winner between the two packages overall. Precompiling each regular expression makes little difference when searching through a large document like this.
 
 In the vectorised case base R with PCRE does somewhat better, but it is still consistently outperformed by the other two packages, sometimes by a lot. The results with and without log axes are shown below.
 
