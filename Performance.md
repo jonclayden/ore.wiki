@@ -1,4 +1,4 @@
-**Please note:** an updated version of this benchmark is available as an [R Markdown document](https://github.com/jonclayden/regex-performance) that can be easily run locally. Contributions of code or results (via pull request to that repo) are welcome.
+_**Please note:** an updated version of this benchmark is available as an [R Markdown document](https://github.com/jonclayden/regex-performance) that can be easily run locally. Contributions of code or results (via pull request to that repo) are welcome._
 
 ---
 
