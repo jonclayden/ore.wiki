@@ -27,12 +27,12 @@ start <- 1
 for (i in seq_along(match)) {
   result <- paste0(result, substr(text,start,match[i]-1))
   result <- paste0(result, fun(substr(text,match[i],match[i]+attr(match,"match.length")[i]-1)))
-  start <- match[i]+attr(match,"match.length")[i]
+  start <- match[i] + attr(match,"match.length")[i]
 }
 result <- paste0(result, substr(text,match[3]+attr(match,"match.length")[3],nchar(text)))
 
 result
-# [1] "4 dogs, 9 cats and 16 hamsters"
+# [1] "I have 4 dogs, 9 cats and 16 hamsters"
 ```
 
 Fully generalising this would be further work. By contrast, `ore` makes this easy, and consistent with simpler string-based substitutions:
@@ -67,11 +67,11 @@ This can then be used as follows:
 
 ```r
 expr_subst("pi is #{pi}")
-# 
+# [1] "pi is 3.14159265358979"
 
 x <- 3
 expr_subst("x^2 is #{x^2}")
-# 
+# [1] "x^2 is 9"
 ```
 
 The `es` function provided with the `ore` package implements a more flexible variant of this approach. Give it a try!
